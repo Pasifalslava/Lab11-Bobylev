@@ -1,32 +1,38 @@
-﻿int[] pointsPerLab = { 8, -1, 10, 9, -1, 7 };
-int sumPoints = 0;
-int submittedCount = 0;
+﻿int days = 5;
+int lessonsPerDay = 6;
+bool found = false;
 
-foreach (int points in pointsPerLab)
+for (int day = 1; day <= days && !found; day++)
 {
-    if (points < 0)
+    for (int lesson = 1; lesson <= lessonsPerDay; lesson++)
     {
-        continue;
-    }
+        bool isFree = (day == 2 && lesson == 5);
 
-    sumPoints += points;
-    submittedCount++;
+        if (isFree)
+        {
+            Console.WriteLine($"Свободный слот: день {day}, урок {lesson}");
+            found = true;
+            break;
+        }
+    }
 }
 
-Console.WriteLine($"Сумма баллов: {sumPoints}");
-Console.WriteLine($"Сдано работ: {submittedCount}");
+if (!found)
+{
+    Console.WriteLine("Свободных слотов нет");
+}
 
-int[] numbers = { 4, 6, 7, 9, 10, 12, 13 };
-int sumNotDivBy3 = 0;
+int[] numbers = { -3, 5, 0, 8, -2, 11 };
+int positiveSum = 0;
 
 foreach (int num in numbers)
 {
-    if (num % 3 == 0)
+    if (num <= 0)
     {
         continue;
     }
 
-    sumNotDivBy3 += num;
+    positiveSum += num;
 }
 
-Console.WriteLine($"Сумма чисел, не кратных 3: {sumNotDivBy3}");
+Console.WriteLine($"Сумма положительных чисел: {positiveSum}");
