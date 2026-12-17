@@ -1,21 +1,32 @@
-﻿int[] temperatures = { 12, -5, 18, 0, 52, 21, -4, 49 };
+﻿int[] pointsPerLab = { 8, -1, 10, 9, -1, 7 };
+int sumPoints = 0;
+int submittedCount = 0;
 
-int index = -1;
-
-for (int i = 0; i < temperatures.Length; i++)
+foreach (int points in pointsPerLab)
 {
-    if (temperatures[i] < 0)
+    if (points < 0)
     {
-        index = i;
-        break;
+        continue;
     }
+
+    sumPoints += points;
+    submittedCount++;
 }
 
-if (index >= 0)
+Console.WriteLine($"Сумма баллов: {sumPoints}");
+Console.WriteLine($"Сдано работ: {submittedCount}");
+
+int[] numbers = { 4, 6, 7, 9, 10, 12, 13 };
+int sumNotDivBy3 = 0;
+
+foreach (int num in numbers)
 {
-    Console.WriteLine($"Индекс: {index}");
+    if (num % 3 == 0)
+    {
+        continue;
+    }
+
+    sumNotDivBy3 += num;
 }
-else
-{
-    Console.WriteLine("Отрицательных чисел нет");
-}
+
+Console.WriteLine($"Сумма чисел, не кратных 3: {sumNotDivBy3}");
