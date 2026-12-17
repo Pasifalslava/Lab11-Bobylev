@@ -1,38 +1,14 @@
-﻿int days = 5;
-int lessonsPerDay = 6;
-bool found = false;
+﻿int[] numbers = { 12, -5, 18, 35, 52, 21, -4, 49, 0 };
+int countInRange = 0;
 
-for (int day = 1; day <= days && !found; day++)
+foreach (int number in numbers)
 {
-    for (int lesson = 1; lesson <= lessonsPerDay; lesson++)
-    {
-        bool isFree = (day == 2 && lesson == 5);
-
-        if (isFree)
-        {
-            Console.WriteLine($"Свободный слот: день {day}, урок {lesson}");
-            found = true;
-            break;
-        }
-    }
-}
-
-if (!found)
-{
-    Console.WriteLine("Свободных слотов нет");
-}
-
-int[] numbers = { -3, 5, 0, 8, -2, 11 };
-int positiveSum = 0;
-
-foreach (int num in numbers)
-{
-    if (num <= 0)
+    if (number < 10 || number > 40)
     {
         continue;
     }
 
-    positiveSum += num;
+    countInRange++;
 }
 
-Console.WriteLine($"Сумма положительных чисел: {positiveSum}");
+Console.WriteLine($"Количество чисел в диапазоне от 10 до 40: {countInRange}");
